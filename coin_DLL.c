@@ -1,0 +1,168 @@
+#include<stdio.h>
+#include<stdlib.h>
+#define NODE struct node
+NODE
+{
+	NODE *prev;
+	int n;
+	NODE *next;
+};
+NODE *p,*q,*end,*head='\0';
+void main()
+{
+	int no,i,ch;
+	printf("enter no of nodes:");
+	scanf("%d",&no);
+	for(i=1;i<=no;i++)
+	{
+		p=(NODE*)malloc(sizeof(NODE));
+		printf("Enter the node data:");
+		scanf("%d",&p->n);
+		if(head=='\0')
+		{
+			p->prev='\0';
+			p->next='\0';
+			head=p;
+			end=p;
+			q=p;
+		}
+		else
+		{
+			q->next=p;
+			p->prev=q;
+			p->next='\0';
+			end=p;
+			q=p;
+		}
+	}
+	display();
+	do
+	{
+	printf("\n\t MAINMENU");
+	printf("\n\t 1.INSERTBEG");
+	printf("\n\t 2,INSERTPOS");
+	printf("\n\t 3.INSERTEND");
+	printf("\n\t 4.DELETEBEG");
+	printf("\n\t 5.DELETEPOS");
+	printf("\n\t 6.DELETEEND");
+	printf("\n\t 7.EXIT");
+	printf("\n Enter or choice:");
+	scanf("%d",&ch);
+	switch(ch)
+	{
+		case 1: insertbeg(); break;
+		case 2: insertpos(); break;
+		case 3: insertend(); break;
+		case 4: deletebeg(); break;
+		case 5: deletepos(); break;
+		case 6: deleteend(); break;
+		case 7: exit(0);
+	}
+}while(ch<=7);
+}
+display()
+{
+	printf("FORWARD TRAVERSING\n");
+	printf("ROOTS->");
+	q=head;
+	while(q!='\0')
+	{
+		printf("%d->",q->n);
+		q=q->next;
+	}
+	printf("NULL");
+	printf("\nBACKWARD TRAVERSING\n");
+	printf("ROOTS->");
+	q=end;
+	while(q!='\0')
+	{
+		printf("%d->",q->n);
+		q=q->prev;
+	}
+	printf("NULL");
+}
+insertbeg()
+{
+	printf("\nInserting at the Beginning:");
+	p=(NODE*)malloc(sizeof(NODE));
+	printf("\nEnter node data:");
+	scanf("%d",&p->n);
+	p->next=head;
+	p->prev='\0';
+	head->prev=p;
+	head=p;
+	display();
+}
+insertpos()
+{
+	int pos,i;
+	printf("\nInserting at any position:");
+	printf("Enter position:");
+	scanf("%d",&pos);
+	if(pos==1)
+	{
+		insertbeg();
+		return ;
+	}
+	p=(NODE*)malloc(sizeof(NODE));
+	printf("\nEnter node data:");
+	scanf("%d",&p->n);
+	q=head;
+	for(i=1;i<pos-1;i++)
+	{
+		q=q->next;
+	} 
+	p->prev=q;
+	p->next=q->next;
+	q->next=p;
+	p->next->prev=p;
+	display();
+}
+insertend()
+{
+	printf("\nInserting at the end:");
+	p=(NODE*)malloc(sizeof(NODE));
+	printf("\nEnter node data:");
+	scanf("%d",&p->n);
+	p->prev=end;
+	p->next='\0';
+	end->next=p;
+	end=p;
+	display();
+}
+deletebeg()
+{
+	q=head;
+	head=q->next;
+	head->prev='\0';
+	free(q);
+	display();
+}
+deletepos()
+{
+	int i,pos;
+	scanf("%d",&pos);
+	if(pos==1)
+	{
+		deletebeg();
+		return ;
+	}
+	q=head;
+	for(i=1;i<pos;i++)
+	{
+		p=q;
+		q=q->next;
+	}
+	p->next=q->next;
+	q->next->prev=p;
+	free(q);
+	display();
+}
+deleteend()
+{
+	q=end;
+	end=q->prev;
+	end->next='\0';
+	free(q);
+	display();
+}
